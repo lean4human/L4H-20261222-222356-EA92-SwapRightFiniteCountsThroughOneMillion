@@ -1,0 +1,159 @@
+{
+  "clauses": [
+    {
+      "excerpt": "start with the positive integers in order",
+      "id": "start",
+      "lean_fragment": "(fun i => i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "at step n",
+      "id": "index",
+      "lean_fragment": "let n := t + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where k is the integer as position n+1",
+      "id": "neighbor",
+      "lean_fragment": "old (n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "positions n and n+k",
+      "id": "destination",
+      "lean_fragment": "let dest := n + old (n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "swap the integers in positions n and n+k",
+      "id": "swap",
+      "lean_fragment": "if i = n then old dest else if i = dest then old n else old i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the resulting integer in position n is a(n)",
+      "id": "read",
+      "lean_fragment": "rightArrangement n n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3,1,7,9,11,8,13,12,19,15,17,14,4,24,31,21,35,20,37,36,43,45,29,49,51,",
+      "id": "rowa",
+      "lean_fragment": "3,1,7,9,11,8,13,12,19,15,17,14,4,24,31,21,35,20,37,36,43,45,29,49,51,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "53,55,25,59,40,63,65,67,39,26,38,27,72,69,81,83,58,87,66,91,93,95,54,",
+      "id": "rowb",
+      "lean_fragment": "53,55,25,59,40,63,65,67,39,26,38,27,72,69,81,83,58,87,66,91,93,95,54,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "99,78,103,57,101,56,28,108,6,30,119,121,123,18,127,96,109",
+      "id": "rowc",
+      "lean_fragment": "99,78,103,57,101,56,28,108,6,30,119,121,123,18,127,96,109",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Among the first 100000 terms",
+      "id": "range",
+      "lean_fragment": "Finset.range 100000",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "53471 lie on a(n) = 2*n+1",
+      "id": "firstline",
+      "lean_fragment": "rightOutput (i + 1) = 2 * (i + 1) + 1)).card = 53471",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "5284 on 2*a(n) = 3*n",
+      "id": "secondline",
+      "lean_fragment": "2 * rightOutput (i + 1) = 3 * (i + 1))).card = 5284",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2567 on 3*a(n) = 5*n+2",
+      "id": "thirdline",
+      "lean_fragment": "3 * rightOutput (i + 1) = 5 * (i + 1) + 2)).card = 2567",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "integers less than 2000",
+      "id": "small",
+      "lean_fragment": "Finset.range 1999",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Among the first 1000000 terms, 31 integers less than 2000 have not yet appeared",
+      "id": "missing",
+      "lean_fragment": "j + 1 ∉ (Finset.range 1000000).image (fun i => rightOutput (i + 1)))).card = 31",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-68bc28e773fc3ca23abfca6ea78de3b5bd570e8d",
+  "reading": {
+    "en": {
+      "contribution": "The three exact counts measure concentrations in the graph of the sequence. The missing values illustrate how long small numbers can take to appear.",
+      "credit": "Eddie Lin Rui reported the initial values, the three counts and the number of missing values in the approved OEIS entry.",
+      "motivation": "How often does the output follow one of the visible straight lines, and how many small values are still waiting after many swaps?",
+      "statement": "Start with the positive integers in order, with positions numbered from $1$. At step $n=1,2,\\ldots$, read the value $k$ in position $n+1$, then swap the values in positions $n$ and $n+k$. Let $a(n)$ be the value in position $n$ immediately after the swap. The first $65$ outputs in order are\n\n$(3,1,7,9,11,8,13,12,19,15,17,14,4,24,31,21,35)$\n\n$(20,37,36,43,45,29,49,51,53,55,25,59,40,63,65,67,39)$\n\n$(26,38,27,72,69,81,83,58,87,66,91,93,95,54,99,78,103)$\n\n$(57,101,56,28,108,6,30,119,121,123,18,127,96,109)$\n\nFor $1\\le n\\le100000$ the numbers of indices satisfying $a(n)=2n+1$, $2a(n)=3n$ and $3a(n)=5n+2$ are respectively $53471$, $5284$ and $2567$. Exactly $31$ of the integers $1,\\ldots,1999$ are absent from $a(1),\\ldots,a(1000000)$.",
+      "title": "The first million steps of the Swap Right sequence"
+    },
+    "zh": {
+      "contribution": "三组计数刻画数列散点图中三条直线上的点有多密集。缺失值的个数说明某些小整数也可能很晚才出现。",
+      "credit": "Eddie Lin Rui 在整数数列在线百科全书的已发布条目中给出了初值表、三组计数和缺失值的个数。",
+      "motivation": "输出落在图中几条明显直线上的频率有多高？交换许多次之后还有多少小整数没有出现？",
+      "statement": "把正整数按从小到大的顺序排成一列，位置从 $1$ 起编号。依次对 $n=1,2,\\ldots$ 操作。先读取位置 $n+1$ 上的数 $k$，再交换位置 $n$ 和 $n+k$ 上的数。记交换后位置 $n$ 上的数为 $a(n)$。前 $65$ 项依次为\n\n$(3,1,7,9,11,8,13,12,19,15,17,14,4,24,31,21,35)$\n\n$(20,37,36,43,45,29,49,51,53,55,25,59,40,63,65,67,39)$\n\n$(26,38,27,72,69,81,83,58,87,66,91,93,95,54,99,78,103)$\n\n$(57,101,56,28,108,6,30,119,121,123,18,127,96,109)$\n\n在 $1\\le n\\le100000$ 的范围内，满足 $a(n)=2n+1$、$2a(n)=3n$ 和 $3a(n)=5n+2$ 的下标个数分别为 $53471$、$5284$ 和 $2567$。在 $1,\\ldots,1999$ 中恰有 $31$ 个整数未出现在 $a(1),\\ldots,a(1000000)$ 中。",
+      "title": "向右交换数列前一百万步的数值记录"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-222356-EA92-SwapRightFiniteCountsThroughOneMillion",
+  "review_scope": {
+    "boundary_cases": "Adding one to each range index includes the last step and excludes position zero. The three counts are separate. The last count uses distinct positive values strictly below two thousand and stops at one million outputs.",
+    "correspondence": {
+      "conclusion": "The given prefix, three counts of indices and count of missing values all agree.",
+      "correspondence": "The initial function returns its input. At recursion index t the next position is t plus one. The value at its right neighbor in the old arrangement sets the destination. Both branches read from the same old arrangement and all other positions keep their values. Applying the arrangement after n updates at index n gives the output. Zero is unused. Adding one to each range index includes the last step and excludes position zero. The three counts are separate. The last count uses distinct positive values strictly below two thousand and stops at one million outputs.",
+      "definitions": "Each step acts on the arrangement left by the preceding one. In particular $k$ is read before the current swap. Only the two indicated entries are exchanged.",
+      "hypotheses": "No additional hypotheses.",
+      "reviewer": "site-review-rqE3eBnC59_EYpYsZ90fbYyrfvqj2cblpjyGnPw2t0g",
+      "scope": "Adding one to each range index includes the last step and excludes position zero. The three counts are separate. The last count uses distinct positive values strictly below two thousand and stops at one million outputs.",
+      "source_statement": "Start with the positive integers in order, with positions numbered from $1$. At step $n=1,2,\\ldots$, read the value $k$ in position $n+1$, then swap the values in positions $n$ and $n+k$. Let $a(n)$ be the value in position $n$ immediately after the swap. The first $65$ outputs in order are\n\n$(3,1,7,9,11,8,13,12,19,15,17,14,4,24,31,21,35)$\n\n$(20,37,36,43,45,29,49,51,53,55,25,59,40,63,65,67,39)$\n\n$(26,38,27,72,69,81,83,58,87,66,91,93,95,54,99,78,103)$\n\n$(57,101,56,28,108,6,30,119,121,123,18,127,96,109)$\n\nFor $1\\le n\\le100000$ the numbers of indices satisfying $a(n)=2n+1$, $2a(n)=3n$ and $3a(n)=5n+2$ are respectively $53471$, $5284$ and $2567$. Exactly $31$ of the integers $1,\\ldots,1999$ are absent from $a(1),\\ldots,a(1000000)$."
+    },
+    "dependencies": "The update is defined by natural recursion without any assumption about convergence. The finite data use finite sets, images and cardinalities.",
+    "domains": "Each step acts on the arrangement left by the preceding one. In particular $k$ is read before the current swap. Only the two indicated entries are exchanged.",
+    "nonvacuity": "The recursion defines an arrangement at every finite step. The first three outputs are three, one and seven.",
+    "preparer": "site-publication-68bc28e773fc3ca23abfca6ea78de3b5bd570e8d",
+    "reviewer": "site-review-rqE3eBnC59_EYpYsZ90fbYyrfvqj2cblpjyGnPw2t0g",
+    "source_sha256": "676b11e3e1a15917ddec556eb4340b3a9c0d921390c3eee0ec6a85942d0af14f",
+    "target_digest": "d81ab71b36e0787a71b143ef941ecfd947cbc75a642f640926dddfe8b858fbcc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Eddie Lin Rui"
+    ],
+    "locator": "OEIS A402410, revision twenty-one, lines 2 to 6 and last sentence of line 8, the prefix and both finite counts",
+    "path": "README.md",
+    "prior_credit": "Eddie Lin Rui reported the initial values, the three counts and the number of missing values in the approved OEIS entry.",
+    "revision": "68bc28e773fc3ca23abfca6ea78de3b5bd570e8d",
+    "sha256": "676b11e3e1a15917ddec556eb4340b3a9c0d921390c3eee0ec6a85942d0af14f"
+  },
+  "source_digest": "676b11e3e1a15917ddec556eb4340b3a9c0d921390c3eee0ec6a85942d0af14f",
+  "sources": {
+    "README.md": {
+      "sha256": "676b11e3e1a15917ddec556eb4340b3a9c0d921390c3eee0ec6a85942d0af14f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Finset.Card\nimport Mathlib.Data.Finset.Range\n\ndef rightArrangement : ℕ → ℕ → ℕ :=\n  Nat.rec (motive := fun _ => ℕ → ℕ) (fun i => i) (fun t old i =>\n    let n := t + 1\n    let dest := n + old (n + 1)\n    if i = n then old dest else if i = dest then old n else old i)\n\ndef rightOutput (n : ℕ) : ℕ := rightArrangement n n\n\ndef wishpool_target_prop : Prop :=\n  (List.range 65).map (fun i => rightOutput (i + 1)) =\n    [3,1,7,9,11,8,13,12,19,15,17,14,4,24,31,21,35,20,37,36,43,45,29,49,51,\n     53,55,25,59,40,63,65,67,39,26,38,27,72,69,81,83,58,87,66,91,93,95,54,\n     99,78,103,57,101,56,28,108,6,30,119,121,123,18,127,96,109] ∧\n  ((Finset.range 100000).filter (fun i => rightOutput (i + 1) = 2 * (i + 1) + 1)).card = 53471 ∧\n  ((Finset.range 100000).filter (fun i => 2 * rightOutput (i + 1) = 3 * (i + 1))).card = 5284 ∧\n  ((Finset.range 100000).filter (fun i => 3 * rightOutput (i + 1) = 5 * (i + 1) + 2)).card = 2567 ∧\n  ((Finset.range 1999).filter (fun j =>\n    j + 1 ∉ (Finset.range 1000000).image (fun i => rightOutput (i + 1)))).card = 31\n",
+    "state": "preparing",
+    "target_digest": "d81ab71b36e0787a71b143ef941ecfd947cbc75a642f640926dddfe8b858fbcc"
+  },
+  "target_id": "proposition"
+}
