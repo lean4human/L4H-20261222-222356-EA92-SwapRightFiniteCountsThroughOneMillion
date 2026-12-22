@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "d81ab71b36e0787a71b143ef941ecfd947cbc75a642f640926dddfe8b858fbcc",
-      "source": {
-        "revision": "68bc28e773fc3ca23abfca6ea78de3b5bd570e8d",
-        "path": "README.md",
-        "sha256": "676b11e3e1a15917ddec556eb4340b3a9c0d921390c3eee0ec6a85942d0af14f",
-        "authors": [
-          "Eddie Lin Rui"
-        ],
-        "locator": "OEIS A402410, revision twenty-one, lines 2 to 6 and last sentence of line 8, the prefix and both finite counts",
-        "prior_credit": "Eddie Lin Rui reported the initial values, the three counts and the number of missing values in the approved OEIS entry."
-      },
       "reading": {
         "en": {
           "statement": "Start with the positive integers in order, with positions numbered from $1$. At step $n=1,2,\\ldots$, read the value $k$ in position $n+1$, then swap the values in positions $n$ and $n+k$. Let $a(n)$ be the value in position $n$ immediately after the swap. The first $65$ outputs in order are\n\n$(3,1,7,9,11,8,13,12,19,15,17,14,4,24,31,21,35)$\n\n$(20,37,36,43,45,29,49,51,53,55,25,59,40,63,65,67,39)$\n\n$(26,38,27,72,69,81,83,58,87,66,91,93,95,54,99,78,103)$\n\n$(57,101,56,28,108,6,30,119,121,123,18,127,96,109)$\n\nFor $1\\le n\\le100000$ the numbers of indices satisfying $a(n)=2n+1$, $2a(n)=3n$ and $3a(n)=5n+2$ are respectively $53471$, $5284$ and $2567$. Exactly $31$ of the integers $1,\\ldots,1999$ are absent from $a(1),\\ldots,a(1000000)$.",
@@ -35,7 +23,43 @@
           "title": "向右交换数列前一百万步的数值记录",
           "value": "三组计数刻画数列散点图中三条直线上的点有多密集。缺失值的个数说明某些小整数也可能很晚才出现。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Adding one to each range index includes the last step and excludes position zero. The three counts are separate. The last count uses distinct positive values strictly below two thousand and stops at one million outputs.",
+        "correspondence": {
+          "conclusion": "The given prefix, three counts of indices and count of missing values all agree.",
+          "correspondence": "The initial function returns its input. At recursion index t the next position is t plus one. The value at its right neighbor in the old arrangement sets the destination. Both branches read from the same old arrangement and all other positions keep their values. Applying the arrangement after n updates at index n gives the output. Zero is unused. Adding one to each range index includes the last step and excludes position zero. The three counts are separate. The last count uses distinct positive values strictly below two thousand and stops at one million outputs.",
+          "definitions": "Each step acts on the arrangement left by the preceding one. In particular $k$ is read before the current swap. Only the two indicated entries are exchanged.",
+          "hypotheses": "No additional hypotheses.",
+          "reviewer": "site-review-rqE3eBnC59_EYpYsZ90fbYyrfvqj2cblpjyGnPw2t0g",
+          "scope": "Adding one to each range index includes the last step and excludes position zero. The three counts are separate. The last count uses distinct positive values strictly below two thousand and stops at one million outputs.",
+          "source_statement": "Start with the positive integers in order, with positions numbered from $1$. At step $n=1,2,\\ldots$, read the value $k$ in position $n+1$, then swap the values in positions $n$ and $n+k$. Let $a(n)$ be the value in position $n$ immediately after the swap. The first $65$ outputs in order are\n\n$(3,1,7,9,11,8,13,12,19,15,17,14,4,24,31,21,35)$\n\n$(20,37,36,43,45,29,49,51,53,55,25,59,40,63,65,67,39)$\n\n$(26,38,27,72,69,81,83,58,87,66,91,93,95,54,99,78,103)$\n\n$(57,101,56,28,108,6,30,119,121,123,18,127,96,109)$\n\nFor $1\\le n\\le100000$ the numbers of indices satisfying $a(n)=2n+1$, $2a(n)=3n$ and $3a(n)=5n+2$ are respectively $53471$, $5284$ and $2567$. Exactly $31$ of the integers $1,\\ldots,1999$ are absent from $a(1),\\ldots,a(1000000)$."
+        },
+        "dependencies": "The update is defined by natural recursion without any assumption about convergence. The finite data use finite sets, images and cardinalities.",
+        "domains": "Each step acts on the arrangement left by the preceding one. In particular $k$ is read before the current swap. Only the two indicated entries are exchanged.",
+        "evidence": {
+          "audit_sha256": "2f7b2ccc1b91259ffcec3939bd05273be903230ac86c613d11b23161aa6b232b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "de1e79043133a6ebb7282d4d40592697983b5acfd922947dc3d5a676577077cb"
+        },
+        "nonvacuity": "The recursion defines an arrangement at every finite step. The first three outputs are three, one and seven.",
+        "preparer": "site-publication-68bc28e773fc3ca23abfca6ea78de3b5bd570e8d",
+        "reviewer": "site-review-rqE3eBnC59_EYpYsZ90fbYyrfvqj2cblpjyGnPw2t0g",
+        "source_sha256": "676b11e3e1a15917ddec556eb4340b3a9c0d921390c3eee0ec6a85942d0af14f",
+        "target_digest": "d81ab71b36e0787a71b143ef941ecfd947cbc75a642f640926dddfe8b858fbcc"
+      },
+      "source": {
+        "authors": [
+          "Eddie Lin Rui"
+        ],
+        "locator": "OEIS A402410, revision twenty-one, lines 2 to 6 and last sentence of line 8, the prefix and both finite counts",
+        "path": "README.md",
+        "prior_credit": "Eddie Lin Rui reported the initial values, the three counts and the number of missing values in the approved OEIS entry.",
+        "revision": "68bc28e773fc3ca23abfca6ea78de3b5bd570e8d",
+        "sha256": "676b11e3e1a15917ddec556eb4340b3a9c0d921390c3eee0ec6a85942d0af14f"
+      },
+      "state": "ready",
+      "target_digest": "d81ab71b36e0787a71b143ef941ecfd947cbc75a642f640926dddfe8b858fbcc"
     }
   }
 }
